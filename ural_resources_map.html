@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_12bb296d6f8d46dccbc575b3cf80d187 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_12bb296d6f8d46dccbc575b3cf80d187" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_12bb296d6f8d46dccbc575b3cf80d187 = L.map(
+                "map_12bb296d6f8d46dccbc575b3cf80d187",
+                {
+                    center: [56.5, 60.5],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_a6f1c922f71c8060e09d0bdf30e4fc62 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_a6f1c922f71c8060e09d0bdf30e4fc62.addTo(map_12bb296d6f8d46dccbc575b3cf80d187);
+        
+    
+            var marker_cluster_cc34c656341a2755d07db8d402a54c6a = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var marker_4b1bf46912bcfac7f8c08996ee675c51 = L.marker(
+                [53.4333, 59.1333],
+                {
+}
+            ).addTo(marker_cluster_cc34c656341a2755d07db8d402a54c6a);
+        
+    
+            var icon_0565b01cf5da1c9b559815a76dd7ff11 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_92e6199873e4d79cd0a30afef29b7dfa = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_9cba04cddc19f40b35be005c67edebe7 = $(`<div id="html_9cba04cddc19f40b35be005c67edebe7" style="width: 100.0%; height: 100.0%;">     <div style="width: 220px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 5px; color: #2c3e50;">Гора Магнитная</h4>         <b style="color: #e67e22;">Ресурс:</b> Железные руды         <p style="font-size: 12px; margin-top: 5px;">Одно из крупнейших месторождений железной руды в мире, база ММК.</p>     </div>     </div>`)[0];
+                popup_92e6199873e4d79cd0a30afef29b7dfa.setContent(html_9cba04cddc19f40b35be005c67edebe7);
+            
+        
+
+        marker_4b1bf46912bcfac7f8c08996ee675c51.bindPopup(popup_92e6199873e4d79cd0a30afef29b7dfa)
+        ;
+
+        
+    
+    
+            marker_4b1bf46912bcfac7f8c08996ee675c51.bindTooltip(
+                `<div>
+                     Гора Магнитная (Железные руды)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_4b1bf46912bcfac7f8c08996ee675c51.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4b1bf46912bcfac7f8c08996ee675c51.setIcon(icon_0565b01cf5da1c9b559815a76dd7ff11);
+            
+    
+            var marker_c78c044170eab128a1af890fbfdb7089 = L.marker(
+                [58.7621, 59.5056],
+                {
+}
+            ).addTo(marker_cluster_cc34c656341a2755d07db8d402a54c6a);
+        
+    
+            var icon_e7d0c70f86dae2a3aa4b989eedc9a680 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2bdc37114e47ebfcb3c294e58c9234b6 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_55259fb0c5928358b6ba5b58228f63c8 = $(`<div id="html_55259fb0c5928358b6ba5b58228f63c8" style="width: 100.0%; height: 100.0%;">     <div style="width: 220px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 5px; color: #2c3e50;">Гусевогорский карьер</h4>         <b style="color: #e67e22;">Ресурс:</b> Железные руды         <p style="font-size: 12px; margin-top: 5px;">Добывают уникальную для России ванадийсодержащую железную руду.</p>     </div>     </div>`)[0];
+                popup_2bdc37114e47ebfcb3c294e58c9234b6.setContent(html_55259fb0c5928358b6ba5b58228f63c8);
+            
+        
+
+        marker_c78c044170eab128a1af890fbfdb7089.bindPopup(popup_2bdc37114e47ebfcb3c294e58c9234b6)
+        ;
+
+        
+    
+    
+            marker_c78c044170eab128a1af890fbfdb7089.bindTooltip(
+                `<div>
+                     Гусевогорский карьер (Железные руды)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_c78c044170eab128a1af890fbfdb7089.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c78c044170eab128a1af890fbfdb7089.setIcon(icon_e7d0c70f86dae2a3aa4b989eedc9a680);
+            
+    
+            var marker_625147c90f7aeb386de4e76c4ffe0c1f = L.marker(
+                [54.9355, 58.8058],
+                {
+}
+            ).addTo(marker_cluster_cc34c656341a2755d07db8d402a54c6a);
+        
+    
+            var icon_dff26fd351596e12d767e36fb657b344 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_da9c180c889c5d52eb72647ae218af4b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_979824c538409973f98847422b572d95 = $(`<div id="html_979824c538409973f98847422b572d95" style="width: 100.0%; height: 100.0%;">     <div style="width: 220px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 5px; color: #2c3e50;">Шахта Сидеритовая</h4>         <b style="color: #e67e22;">Ресурс:</b> Железные руды         <p style="font-size: 12px; margin-top: 5px;">Добывают богатые сидеритовые руды</p>     </div>     </div>`)[0];
+                popup_da9c180c889c5d52eb72647ae218af4b.setContent(html_979824c538409973f98847422b572d95);
+            
+        
+
+        marker_625147c90f7aeb386de4e76c4ffe0c1f.bindPopup(popup_da9c180c889c5d52eb72647ae218af4b)
+        ;
+
+        
+    
+    
+            marker_625147c90f7aeb386de4e76c4ffe0c1f.bindTooltip(
+                `<div>
+                     Шахта Сидеритовая (Железные руды)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_625147c90f7aeb386de4e76c4ffe0c1f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_625147c90f7aeb386de4e76c4ffe0c1f.setIcon(icon_dff26fd351596e12d767e36fb657b344);
+            
+    
+            var marker_257cb728e38e98a81ed9b84b90f885ff = L.marker(
+                [51.4667, 58.45],
+                {
+}
+            ).addTo(marker_cluster_cc34c656341a2755d07db8d402a54c6a);
+        
+    
+            var icon_d088e81ac874ce32713268abc7fbd28d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f6fe853e82049027eedf48ac8922530a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f93c159f569ab11dd2fcc1a6a58f4261 = $(`<div id="html_f93c159f569ab11dd2fcc1a6a58f4261" style="width: 100.0%; height: 100.0%;">     <div style="width: 220px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 5px; color: #2c3e50;">Гайское месторождение</h4>         <b style="color: #e67e22;">Ресурс:</b> Медные руды         <p style="font-size: 12px; margin-top: 5px;">Крупнейшее на Урале месторождение меди, цинка, золота и серебра.</p>     </div>     </div>`)[0];
+                popup_f6fe853e82049027eedf48ac8922530a.setContent(html_f93c159f569ab11dd2fcc1a6a58f4261);
+            
+        
+
+        marker_257cb728e38e98a81ed9b84b90f885ff.bindPopup(popup_f6fe853e82049027eedf48ac8922530a)
+        ;
+
+        
+    
+    
+            marker_257cb728e38e98a81ed9b84b90f885ff.bindTooltip(
+                `<div>
+                     Гайское месторождение (Медные руды)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_257cb728e38e98a81ed9b84b90f885ff.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_257cb728e38e98a81ed9b84b90f885ff.setIcon(icon_d088e81ac874ce32713268abc7fbd28d);
+            
+    
+            var marker_1b3998ccfc7f5fa84078b483e7ed80ed = L.marker(
+                [58.288611, 59.786944],
+                {
+}
+            ).addTo(marker_cluster_cc34c656341a2755d07db8d402a54c6a);
+        
+    
+            var icon_706cf2834eea570a568ec015cc79cd41 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a847c9e78a1b038b6d90a09675650ce3 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_6e247ac91680e5a4fdf0ecb5d240810b = $(`<div id="html_6e247ac91680e5a4fdf0ecb5d240810b" style="width: 100.0%; height: 100.0%;">     <div style="width: 220px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 5px; color: #2c3e50;">Карьер горы Благодать</h4>         <b style="color: #e67e22;">Ресурс:</b> Железные руды         <p style="font-size: 12px; margin-top: 5px;">Открыто в 1735 г. Старейший железорудный карьер на восточном склоне горы Благодать близ Кушвы.</p>     </div>     </div>`)[0];
+                popup_a847c9e78a1b038b6d90a09675650ce3.setContent(html_6e247ac91680e5a4fdf0ecb5d240810b);
+            
+        
+
+        marker_1b3998ccfc7f5fa84078b483e7ed80ed.bindPopup(popup_a847c9e78a1b038b6d90a09675650ce3)
+        ;
+
+        
+    
+    
+            marker_1b3998ccfc7f5fa84078b483e7ed80ed.bindTooltip(
+                `<div>
+                     Карьер горы Благодать (Железные руды)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_1b3998ccfc7f5fa84078b483e7ed80ed.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_1b3998ccfc7f5fa84078b483e7ed80ed.setIcon(icon_706cf2834eea570a568ec015cc79cd41);
+            
+    
+            var marker_d33382a68725f5fe8278f886f7b7673f = L.marker(
+                [57.901389, 59.917778],
+                {
+}
+            ).addTo(marker_cluster_cc34c656341a2755d07db8d402a54c6a);
+        
+    
+            var icon_131e600b84bb52cb1a8a41e90b70999f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f87cf36d55c629afd5ba5320f2bf0824 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_1b7a71fafca08a5e9556f470838903a4 = $(`<div id="html_1b7a71fafca08a5e9556f470838903a4" style="width: 100.0%; height: 100.0%;">     <div style="width: 220px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 5px; color: #2c3e50;">Высокогорский карьер (гора Высокая)</h4>         <b style="color: #e67e22;">Ресурс:</b> Железные руды         <p style="font-size: 12px; margin-top: 5px;">Разрабатывается с 1721 г. Знаменитый главный карьер династии Демидовых на горе Высокой.</p>     </div>     </div>`)[0];
+                popup_f87cf36d55c629afd5ba5320f2bf0824.setContent(html_1b7a71fafca08a5e9556f470838903a4);
+            
+        
+
+        marker_d33382a68725f5fe8278f886f7b7673f.bindPopup(popup_f87cf36d55c629afd5ba5320f2bf0824)
+        ;
+
+        
+    
+    
+            marker_d33382a68725f5fe8278f886f7b7673f.bindTooltip(
+                `<div>
+                     Высокогорский карьер (гора Высокая) (Железные руды)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_d33382a68725f5fe8278f886f7b7673f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d33382a68725f5fe8278f886f7b7673f.setIcon(icon_131e600b84bb52cb1a8a41e90b70999f);
+            
+    
+            var marker_4d4d617ceff0b56100f73ea27dc557b1 = L.marker(
+                [58.771389, 59.428889],
+                {
+}
+            ).addTo(marker_cluster_cc34c656341a2755d07db8d402a54c6a);
+        
+    
+            var icon_5ac8182d0a967884f9ab212a2878184e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1ec60fa84717a53bf70edb3be0c1459e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_ebd70d6849c86babcc69facb707d8454 = $(`<div id="html_ebd70d6849c86babcc69facb707d8454" style="width: 100.0%; height: 100.0%;">     <div style="width: 220px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 5px; color: #2c3e50;">Собственно-Качканарский карьер</h4>         <b style="color: #e67e22;">Ресурс:</b> Железные руды         <p style="font-size: 12px; margin-top: 5px;">Разрабатывается с 2020-х гг. Новый карьер на склоне горы Качканар в 5 км западнее Гусевогорского.</p>     </div>     </div>`)[0];
+                popup_1ec60fa84717a53bf70edb3be0c1459e.setContent(html_ebd70d6849c86babcc69facb707d8454);
+            
+        
+
+        marker_4d4d617ceff0b56100f73ea27dc557b1.bindPopup(popup_1ec60fa84717a53bf70edb3be0c1459e)
+        ;
+
+        
+    
+    
+            marker_4d4d617ceff0b56100f73ea27dc557b1.bindTooltip(
+                `<div>
+                     Собственно-Качканарский карьер (Железные руды)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_4d4d617ceff0b56100f73ea27dc557b1.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4d4d617ceff0b56100f73ea27dc557b1.setIcon(icon_5ac8182d0a967884f9ab212a2878184e);
+            
+    
+            var marker_0fa6d529c3298e5b40cd2c7b1794e460 = L.marker(
+                [56.848611, 59.984722],
+                {
+}
+            ).addTo(marker_cluster_cc34c656341a2755d07db8d402a54c6a);
+        
+    
+            var icon_729a558d51f8031859c4d4b424667613 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6a550fe63709823d6132aaf764ecdd95 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_4a9ad2636a58f1a915ed0a1b51db9d28 = $(`<div id="html_4a9ad2636a58f1a915ed0a1b51db9d28" style="width: 100.0%; height: 100.0%;">     <div style="width: 220px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 5px; color: #2c3e50;">Первоуральский карьер («Магнитка»)</h4>         <b style="color: #e67e22;">Ресурс:</b> Железные руды         <p style="font-size: 12px; margin-top: 5px;">Основан в 1936 г. Крупный титаномагнетитовый карьер к юго-востоку от Первоуральска.</p>     </div>     </div>`)[0];
+                popup_6a550fe63709823d6132aaf764ecdd95.setContent(html_4a9ad2636a58f1a915ed0a1b51db9d28);
+            
+        
+
+        marker_0fa6d529c3298e5b40cd2c7b1794e460.bindPopup(popup_6a550fe63709823d6132aaf764ecdd95)
+        ;
+
+        
+    
+    
+            marker_0fa6d529c3298e5b40cd2c7b1794e460.bindTooltip(
+                `<div>
+                     Первоуральский карьер («Магнитка») (Железные руды)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_0fa6d529c3298e5b40cd2c7b1794e460.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0fa6d529c3298e5b40cd2c7b1794e460.setIcon(icon_729a558d51f8031859c4d4b424667613);
+            
+    
+            var marker_cf7fa5df48a913f859618e6e996b0f78 = L.marker(
+                [51.4209, 58.1125],
+                {
+}
+            ).addTo(marker_cluster_cc34c656341a2755d07db8d402a54c6a);
+        
+    
+            var icon_d7bdb370480471b1dea4379bea45726f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fa503d4b81dffcd3a80ab7f0c646a58e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_0404c578d2f8c08cd5f2a6b0adab2a8d = $(`<div id="html_0404c578d2f8c08cd5f2a6b0adab2a8d" style="width: 100.0%; height: 100.0%;">     <div style="width: 220px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 5px; color: #2c3e50;">Халиловское месторождение (Карьер № 114)</h4>         <b style="color: #e67e22;">Ресурс:</b> Железные руды         <p style="font-size: 12px; margin-top: 5px;">Открыто в 1929 г. Карьер природно-легированных железных руд в Гайском районе Оренбургской области.</p>     </div>     </div>`)[0];
+                popup_fa503d4b81dffcd3a80ab7f0c646a58e.setContent(html_0404c578d2f8c08cd5f2a6b0adab2a8d);
+            
+        
+
+        marker_cf7fa5df48a913f859618e6e996b0f78.bindPopup(popup_fa503d4b81dffcd3a80ab7f0c646a58e)
+        ;
+
+        
+    
+    
+            marker_cf7fa5df48a913f859618e6e996b0f78.bindTooltip(
+                `<div>
+                     Халиловское месторождение (Карьер № 114) (Железные руды)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_cf7fa5df48a913f859618e6e996b0f78.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_cf7fa5df48a913f859618e6e996b0f78.setIcon(icon_d7bdb370480471b1dea4379bea45726f);
+            
+    
+            var marker_0877b518e9c02a47ff9a7cba79d199d5 = L.marker(
+                [56.466111, 60.192222],
+                {
+}
+            ).addTo(marker_cluster_cc34c656341a2755d07db8d402a54c6a);
+        
+    
+            var icon_7fad3c4f339c22b7558d7d34d6bd5278 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3c67bba65d2bf6983124511c986d2535 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_b41d50d65f08b3f2f722cdbf9f7c1af9 = $(`<div id="html_b41d50d65f08b3f2f722cdbf9f7c1af9" style="width: 100.0%; height: 100.0%;">     <div style="width: 220px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 5px; color: #2c3e50;">Гумёшевский медный рудник</h4>         <b style="color: #e67e22;">Ресурс:</b> Медные руды         <p style="font-size: 12px; margin-top: 5px;">Промышленная добыча с 1702 г. Исторический рудник и полигон подземного выщелачивания на окраине Полевского.</p>     </div>     </div>`)[0];
+                popup_3c67bba65d2bf6983124511c986d2535.setContent(html_b41d50d65f08b3f2f722cdbf9f7c1af9);
+            
+        
+
+        marker_0877b518e9c02a47ff9a7cba79d199d5.bindPopup(popup_3c67bba65d2bf6983124511c986d2535)
+        ;
+
+        
+    
+    
+            marker_0877b518e9c02a47ff9a7cba79d199d5.bindTooltip(
+                `<div>
+                     Гумёшевский медный рудник (Медные руды)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_0877b518e9c02a47ff9a7cba79d199d5.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0877b518e9c02a47ff9a7cba79d199d5.setIcon(icon_7fad3c4f339c22b7558d7d34d6bd5278);
+            
+    
+            var marker_5e1a7eaf75922946bf3930d8ff937261 = L.marker(
+                [57.899167, 59.925556],
+                {
+}
+            ).addTo(marker_cluster_cc34c656341a2755d07db8d402a54c6a);
+        
+    
+            var icon_bd5427b38f138b1c72112d223dd01ee3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_12f5dbb0188bcbb42cb57512a47eef7d = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e060b0fa8453645ed745dd4863990b05 = $(`<div id="html_e060b0fa8453645ed745dd4863990b05" style="width: 100.0%; height: 100.0%;">     <div style="width: 220px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 5px; color: #2c3e50;">Меднорудянский карьер</h4>         <b style="color: #e67e22;">Ресурс:</b> Медные руды         <p style="font-size: 12px; margin-top: 5px;">Открыто в 1814 г. Затопленный карьер у подножия горы Высокой, где добывали медь и малахит.</p>     </div>     </div>`)[0];
+                popup_12f5dbb0188bcbb42cb57512a47eef7d.setContent(html_e060b0fa8453645ed745dd4863990b05);
+            
+        
+
+        marker_5e1a7eaf75922946bf3930d8ff937261.bindPopup(popup_12f5dbb0188bcbb42cb57512a47eef7d)
+        ;
+
+        
+    
+    
+            marker_5e1a7eaf75922946bf3930d8ff937261.bindTooltip(
+                `<div>
+                     Меднорудянский карьер (Медные руды)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_5e1a7eaf75922946bf3930d8ff937261.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5e1a7eaf75922946bf3930d8ff937261.setIcon(icon_bd5427b38f138b1c72112d223dd01ee3);
+            
+    
+            var marker_42b840e2d1fdac18df601053d8534328 = L.marker(
+                [54.1305, 59.3316],
+                {
+}
+            ).addTo(marker_cluster_cc34c656341a2755d07db8d402a54c6a);
+        
+    
+            var icon_b664206831abf98e6a09102836d42f79 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1c535a7f82151a8721adc6bf4f5327fe = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_64f5b4131a9e4a94c11fbf087c494bfb = $(`<div id="html_64f5b4131a9e4a94c11fbf087c494bfb" style="width: 100.0%; height: 100.0%;">     <div style="width: 220px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 5px; color: #2c3e50;">Узельгинский подземный рудник</h4>         <b style="color: #e67e22;">Ресурс:</b> Медные руды         <p style="font-size: 12px; margin-top: 5px;">Открыто в 1964 г. Действующая шахта в 5 км от посёлка Межозёрный в Челябинской области.</p>     </div>     </div>`)[0];
+                popup_1c535a7f82151a8721adc6bf4f5327fe.setContent(html_64f5b4131a9e4a94c11fbf087c494bfb);
+            
+        
+
+        marker_42b840e2d1fdac18df601053d8534328.bindPopup(popup_1c535a7f82151a8721adc6bf4f5327fe)
+        ;
+
+        
+    
+    
+            marker_42b840e2d1fdac18df601053d8534328.bindTooltip(
+                `<div>
+                     Узельгинский подземный рудник (Медные руды)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_42b840e2d1fdac18df601053d8534328.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_42b840e2d1fdac18df601053d8534328.setIcon(icon_b664206831abf98e6a09102836d42f79);
+            
+    
+            var marker_69a396167c189f22d3de72d85ebf4b80 = L.marker(
+                [53.23, 60.833],
+                {
+}
+            ).addTo(marker_cluster_cc34c656341a2755d07db8d402a54c6a);
+        
+    
+            var icon_06c8e6a42079b4f2f664b9d5377cf8e2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c1e2f7c57252556593761064b1b28fca = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_9a54ad05c830b2356a0cc0a1584606c0 = $(`<div id="html_9a54ad05c830b2356a0cc0a1584606c0" style="width: 100.0%; height: 100.0%;">     <div style="width: 220px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 5px; color: #2c3e50;">Карьер Михеевского ГОКа</h4>         <b style="color: #e67e22;">Ресурс:</b> Медные руды         <p style="font-size: 12px; margin-top: 5px;">Запущен в 2013 г. Крупнейший карьер медно-порфировых руд в Варненском районе Челябинской области.</p>     </div>     </div>`)[0];
+                popup_c1e2f7c57252556593761064b1b28fca.setContent(html_9a54ad05c830b2356a0cc0a1584606c0);
+            
+        
+
+        marker_69a396167c189f22d3de72d85ebf4b80.bindPopup(popup_c1e2f7c57252556593761064b1b28fca)
+        ;
+
+        
+    
+    
+            marker_69a396167c189f22d3de72d85ebf4b80.bindTooltip(
+                `<div>
+                     Карьер Михеевского ГОКа (Медные руды)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_69a396167c189f22d3de72d85ebf4b80.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_69a396167c189f22d3de72d85ebf4b80.setIcon(icon_06c8e6a42079b4f2f664b9d5377cf8e2);
+            
+    
+            var marker_911a5968be5fb1eb2f0dbe03e7146c67 = L.marker(
+                [54.919444, 61.236389],
+                {
+}
+            ).addTo(marker_cluster_cc34c656341a2755d07db8d402a54c6a);
+        
+    
+            var icon_3d9d78f5cef45f5f3410be85b4c82036 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_69b849f792456f0cfb4ed251ff95f61f = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_718a5599e5c2e84b8f0a5bcbea9471e8 = $(`<div id="html_718a5599e5c2e84b8f0a5bcbea9471e8" style="width: 100.0%; height: 100.0%;">     <div style="width: 220px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 5px; color: #2c3e50;">Карьер Томинского ГОКа</h4>         <b style="color: #e67e22;">Ресурс:</b> Медные руды         <p style="font-size: 12px; margin-top: 5px;">Запущен в 2020 г. Карьер по добыче медно-порфировых руд в Сосновском районе Челябинской области.</p>     </div>     </div>`)[0];
+                popup_69b849f792456f0cfb4ed251ff95f61f.setContent(html_718a5599e5c2e84b8f0a5bcbea9471e8);
+            
+        
+
+        marker_911a5968be5fb1eb2f0dbe03e7146c67.bindPopup(popup_69b849f792456f0cfb4ed251ff95f61f)
+        ;
+
+        
+    
+    
+            marker_911a5968be5fb1eb2f0dbe03e7146c67.bindTooltip(
+                `<div>
+                     Карьер Томинского ГОКа (Медные руды)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_911a5968be5fb1eb2f0dbe03e7146c67.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_911a5968be5fb1eb2f0dbe03e7146c67.setIcon(icon_3d9d78f5cef45f5f3410be85b4c82036);
+            
+    
+            var marker_8d88996d9aed133f5c755cd92446d5e1 = L.marker(
+                [57.384103, 61.534269],
+                {
+}
+            ).addTo(marker_cluster_cc34c656341a2755d07db8d402a54c6a);
+        
+    
+            var icon_d2c08a1e3ba40856e454ee61e47cc9e9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0c40dd52fbcc8843367ae45f3ea04d51 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_4cea846ab86b7658b187eb4af11a0594 = $(`<div id="html_4cea846ab86b7658b187eb4af11a0594" style="width: 100.0%; height: 100.0%;">     <div style="width: 220px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 5px; color: #2c3e50;">Сафьяновский медный карьер</h4>         <b style="color: #e67e22;">Ресурс:</b> Медные руды         <p style="font-size: 12px; margin-top: 5px;">Открыто в 1985 г. Глубокий карьер и подземный рудник в 9 км к востоку от города Реж.</p>     </div>     </div>`)[0];
+                popup_0c40dd52fbcc8843367ae45f3ea04d51.setContent(html_4cea846ab86b7658b187eb4af11a0594);
+            
+        
+
+        marker_8d88996d9aed133f5c755cd92446d5e1.bindPopup(popup_0c40dd52fbcc8843367ae45f3ea04d51)
+        ;
+
+        
+    
+    
+            marker_8d88996d9aed133f5c755cd92446d5e1.bindTooltip(
+                `<div>
+                     Сафьяновский медный карьер (Медные руды)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_8d88996d9aed133f5c755cd92446d5e1.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_8d88996d9aed133f5c755cd92446d5e1.setIcon(icon_d2c08a1e3ba40856e454ee61e47cc9e9);
+            
+    
+            var marker_3b2028a6bd74239725aadf6779a8b485 = L.marker(
+                [54.31844, 59.42548],
+                {
+}
+            ).addTo(marker_cluster_cc34c656341a2755d07db8d402a54c6a);
+        
+    
+            var icon_187fcf7c285efce6ecda1d0f08945716 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_da4f25749d9948f6eedae77fab9c2188 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_faa453aa85921df48474147c5bc07f8b = $(`<div id="html_faa453aa85921df48474147c5bc07f8b" style="width: 100.0%; height: 100.0%;">     <div style="width: 220px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 5px; color: #2c3e50;">Учалинский медный карьер</h4>         <b style="color: #e67e22;">Ресурс:</b> Медные руды         <p style="font-size: 12px; margin-top: 5px;">Открыто в 1939 г. Карьер глубиной более 300 м к юго-востоку от города Учалы.</p>     </div>     </div>`)[0];
+                popup_da4f25749d9948f6eedae77fab9c2188.setContent(html_faa453aa85921df48474147c5bc07f8b);
+            
+        
+
+        marker_3b2028a6bd74239725aadf6779a8b485.bindPopup(popup_da4f25749d9948f6eedae77fab9c2188)
+        ;
+
+        
+    
+    
+            marker_3b2028a6bd74239725aadf6779a8b485.bindTooltip(
+                `<div>
+                     Учалинский медный карьер (Медные руды)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_3b2028a6bd74239725aadf6779a8b485.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_3b2028a6bd74239725aadf6779a8b485.setIcon(icon_187fcf7c285efce6ecda1d0f08945716);
+            
+    
+            var marker_0c2cfc83336ab16d0ec94cb30646846f = L.marker(
+                [52.696667, 58.637778],
+                {
+}
+            ).addTo(marker_cluster_cc34c656341a2755d07db8d402a54c6a);
+        
+    
+            var icon_8cc2577bfce80538052da33c688418d3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9ccde5f4de0ac5ca52f31b02bef94797 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_9d6f55e58764a31a1b7e2a9dd760dae4 = $(`<div id="html_9d6f55e58764a31a1b7e2a9dd760dae4" style="width: 100.0%; height: 100.0%;">     <div style="width: 220px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 5px; color: #2c3e50;">Сибайский медный карьер</h4>         <b style="color: #e67e22;">Ресурс:</b> Медные руды         <p style="font-size: 12px; margin-top: 5px;">Открыто в 1913 г. Один из самых глубоких карьеров в мире (глубина свыше 500 м, диаметр около 2 км).</p>     </div>     </div>`)[0];
+                popup_9ccde5f4de0ac5ca52f31b02bef94797.setContent(html_9d6f55e58764a31a1b7e2a9dd760dae4);
+            
+        
+
+        marker_0c2cfc83336ab16d0ec94cb30646846f.bindPopup(popup_9ccde5f4de0ac5ca52f31b02bef94797)
+        ;
+
+        
+    
+    
+            marker_0c2cfc83336ab16d0ec94cb30646846f.bindTooltip(
+                `<div>
+                     Сибайский медный карьер (Медные руды)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_0c2cfc83336ab16d0ec94cb30646846f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0c2cfc83336ab16d0ec94cb30646846f.setIcon(icon_8cc2577bfce80538052da33c688418d3);
+            
+    
+            var marker_c84e174f445ca2623d5a93a00ff16d4e = L.marker(
+                [56.697276, 60.091428],
+                {
+}
+            ).addTo(marker_cluster_cc34c656341a2755d07db8d402a54c6a);
+        
+    
+            var icon_f0b6b0cdc1c2dbc240e9dddecdbaee30 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2e85ae85d0f33078ac1455462b4112e4 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_dbc14996106fe5eb87a5772324b98901 = $(`<div id="html_dbc14996106fe5eb87a5772324b98901" style="width: 100.0%; height: 100.0%;">     <div style="width: 220px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 5px; color: #2c3e50;">Дегтярский медный рудник (шахта «Капитальная-2»)</h4>         <b style="color: #e67e22;">Ресурс:</b> Медные руды         <p style="font-size: 12px; margin-top: 5px;">Открыто в 1914 г. Крупнейший в XX веке медно-колчеданный рудник Среднего Урала с сохранившимся терриконом.</p>     </div>     </div>`)[0];
+                popup_2e85ae85d0f33078ac1455462b4112e4.setContent(html_dbc14996106fe5eb87a5772324b98901);
+            
+        
+
+        marker_c84e174f445ca2623d5a93a00ff16d4e.bindPopup(popup_2e85ae85d0f33078ac1455462b4112e4)
+        ;
+
+        
+    
+    
+            marker_c84e174f445ca2623d5a93a00ff16d4e.bindTooltip(
+                `<div>
+                     Дегтярский медный рудник (шахта «Капитальная-2») (Медные руды)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_c84e174f445ca2623d5a93a00ff16d4e.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c84e174f445ca2623d5a93a00ff16d4e.setIcon(icon_f0b6b0cdc1c2dbc240e9dddecdbaee30);
+            
+    
+            var marker_a4493ce071329dcd99d69c8d99692d22 = L.marker(
+                [52.32021, 54.75096],
+                {
+}
+            ).addTo(marker_cluster_cc34c656341a2755d07db8d402a54c6a);
+        
+    
+            var icon_d3480dc0257f0a1e1e71b2694f603a04 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2f9b9d3bb40805e53c859f0c8e6d3f0a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_15326f0257b593ae57f9ca1aa1a3da5a = $(`<div id="html_15326f0257b593ae57f9ca1aa1a3da5a" style="width: 100.0%; height: 100.0%;">     <div style="width: 220px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 5px; color: #2c3e50;">Каргалинские медные рудники (заповедник)</h4>         <b style="color: #e67e22;">Ресурс:</b> Медные руды         <p style="font-size: 12px; margin-top: 5px;">Осваивались с IV тыс. до н. э. Древние выработки и отвалы бронзового века в Октябрьском районе Оренбургской области.</p>     </div>     </div>`)[0];
+                popup_2f9b9d3bb40805e53c859f0c8e6d3f0a.setContent(html_15326f0257b593ae57f9ca1aa1a3da5a);
+            
+        
+
+        marker_a4493ce071329dcd99d69c8d99692d22.bindPopup(popup_2f9b9d3bb40805e53c859f0c8e6d3f0a)
+        ;
+
+        
+    
+    
+            marker_a4493ce071329dcd99d69c8d99692d22.bindTooltip(
+                `<div>
+                     Каргалинские медные рудники (заповедник) (Медные руды)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_a4493ce071329dcd99d69c8d99692d22.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_a4493ce071329dcd99d69c8d99692d22.setIcon(icon_d3480dc0257f0a1e1e71b2694f603a04);
+            
+    
+            var marker_13738f2b4ab1094705b33d30d4b7333e = L.marker(
+                [60.867511, 60.425474],
+                {
+}
+            ).addTo(marker_cluster_cc34c656341a2755d07db8d402a54c6a);
+        
+    
+            var icon_1fc8fef504109df2439a53bd5d5c4672 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5e3239a92cb1950b05e129e73ae6f250 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_4502a619e20afebda652dc54e2156151 = $(`<div id="html_4502a619e20afebda652dc54e2156151" style="width: 100.0%; height: 100.0%;">     <div style="width: 220px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 5px; color: #2c3e50;">Полуночный марганцевый рудник</h4>         <b style="color: #e67e22;">Ресурс:</b> Марганцевые руды         <p style="font-size: 12px; margin-top: 5px;">Открыто в 1920 г. Шахты и карьеры к северу от Ивделя, снабжавшие марганцем танковые заводы в годы ВОВ.</p>     </div>     </div>`)[0];
+                popup_5e3239a92cb1950b05e129e73ae6f250.setContent(html_4502a619e20afebda652dc54e2156151);
+            
+        
+
+        marker_13738f2b4ab1094705b33d30d4b7333e.bindPopup(popup_5e3239a92cb1950b05e129e73ae6f250)
+        ;
+
+        
+    
+    
+            marker_13738f2b4ab1094705b33d30d4b7333e.bindTooltip(
+                `<div>
+                     Полуночный марганцевый рудник (Марганцевые руды)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_13738f2b4ab1094705b33d30d4b7333e.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_13738f2b4ab1094705b33d30d4b7333e.setIcon(icon_1fc8fef504109df2439a53bd5d5c4672);
+            
+    
+            var marker_05f905e2ce7b415c9d2f8dfed49d51bc = L.marker(
+                [60.045695, 60.480954],
+                {
+}
+            ).addTo(marker_cluster_cc34c656341a2755d07db8d402a54c6a);
+        
+    
+            var icon_edec0f5facffcf524dc95bc9b4c159c0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a9c843234ab86ab8b1def4084511f19c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_535906bd51d48b0386c6baf3d6baeb0d = $(`<div id="html_535906bd51d48b0386c6baf3d6baeb0d" style="width: 100.0%; height: 100.0%;">     <div style="width: 220px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 5px; color: #2c3e50;">Марсятский марганцевый рудник</h4>         <b style="color: #e67e22;">Ресурс:</b> Марганцевые руды         <p style="font-size: 12px; margin-top: 5px;">Открыто в 1889 г. Старые выработки марганцевых руд близ посёлка Марсяты в Серовском районе.</p>     </div>     </div>`)[0];
+                popup_a9c843234ab86ab8b1def4084511f19c.setContent(html_535906bd51d48b0386c6baf3d6baeb0d);
+            
+        
+
+        marker_05f905e2ce7b415c9d2f8dfed49d51bc.bindPopup(popup_a9c843234ab86ab8b1def4084511f19c)
+        ;
+
+        
+    
+    
+            marker_05f905e2ce7b415c9d2f8dfed49d51bc.bindTooltip(
+                `<div>
+                     Марсятский марганцевый рудник (Марганцевые руды)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_05f905e2ce7b415c9d2f8dfed49d51bc.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_05f905e2ce7b415c9d2f8dfed49d51bc.setIcon(icon_edec0f5facffcf524dc95bc9b4c159c0);
+            
+    
+            var marker_4f5fa280ab10cd5eeb5635bd853f40a3 = L.marker(
+                [53.60609, 58.644546],
+                {
+}
+            ).addTo(marker_cluster_cc34c656341a2755d07db8d402a54c6a);
+        
+    
+            var icon_35d3cb12916a69f25885b2c716ae90c0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_64103f1b1ac50f063ca0d31643cca892 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_9400a853f70ee60ab20b453131c9e064 = $(`<div id="html_9400a853f70ee60ab20b453131c9e064" style="width: 100.0%; height: 100.0%;">     <div style="width: 220px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 5px; color: #2c3e50;">Кусимовский марганцевый рудник</h4>         <b style="color: #e67e22;">Ресурс:</b> Марганцевые руды         <p style="font-size: 12px; margin-top: 5px;">Открыто в конце XIX века. Исторические выработки марганцевых руд в Абзелиловском районе Башкортостана.</p>     </div>     </div>`)[0];
+                popup_64103f1b1ac50f063ca0d31643cca892.setContent(html_9400a853f70ee60ab20b453131c9e064);
+            
+        
+
+        marker_4f5fa280ab10cd5eeb5635bd853f40a3.bindPopup(popup_64103f1b1ac50f063ca0d31643cca892)
+        ;
+
+        
+    
+    
+            marker_4f5fa280ab10cd5eeb5635bd853f40a3.bindTooltip(
+                `<div>
+                     Кусимовский марганцевый рудник (Марганцевые руды)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_4f5fa280ab10cd5eeb5635bd853f40a3.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4f5fa280ab10cd5eeb5635bd853f40a3.setIcon(icon_35d3cb12916a69f25885b2c716ae90c0);
+            
+    
+            var marker_2122bd3b915f312d360c6f63de4714ec = L.marker(
+                [53.711667, 58.674167],
+                {
+}
+            ).addTo(marker_cluster_cc34c656341a2755d07db8d402a54c6a);
+        
+    
+            var icon_8fa3f4f7189c6b87e995472124b4627a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b83c5667fab1f06181c69205ecd18f95 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f2f73b752dd79038f966b2eefeebfe83 = $(`<div id="html_f2f73b752dd79038f966b2eefeebfe83" style="width: 100.0%; height: 100.0%;">     <div style="width: 220px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 5px; color: #2c3e50;">Карьер Ниязгулово-I</h4>         <b style="color: #e67e22;">Ресурс:</b> Марганцевые руды         <p style="font-size: 12px; margin-top: 5px;">Разрабатывается с 2000-х гг. Действующий марганцевый карьер в 4 км юго-восточнее деревни Ниязгулово.</p>     </div>     </div>`)[0];
+                popup_b83c5667fab1f06181c69205ecd18f95.setContent(html_f2f73b752dd79038f966b2eefeebfe83);
+            
+        
+
+        marker_2122bd3b915f312d360c6f63de4714ec.bindPopup(popup_b83c5667fab1f06181c69205ecd18f95)
+        ;
+
+        
+    
+    
+            marker_2122bd3b915f312d360c6f63de4714ec.bindTooltip(
+                `<div>
+                     Карьер Ниязгулово-I (Марганцевые руды)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_2122bd3b915f312d360c6f63de4714ec.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_2122bd3b915f312d360c6f63de4714ec.setIcon(icon_8fa3f4f7189c6b87e995472124b4627a);
+            
+    
+            marker_cluster_cc34c656341a2755d07db8d402a54c6a.addTo(map_12bb296d6f8d46dccbc575b3cf80d187);
+        
+</script>
+</html>
